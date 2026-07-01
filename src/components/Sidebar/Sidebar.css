@@ -1,0 +1,81 @@
+.sidebar {
+  width: 250px;
+  background: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ececec;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 50px;
+}
+
+.logo span {
+  color: #ffb400;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: #666;
+  font-size: 15px;
+}
+
+.menu-item:hover {
+  background: #f6f6f6;
+}
+
+.menu-item.active {
+  background: black;
+  color: white;
+}
+
+.menu-icon {
+  font-size: 22px;
+}
+
+.profile-card {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #fafafa;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffb400;
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.profile-info h4 {
+  font-size: 15px;
+}
+
+.profile-info p {
+  font-size: 12px;
+  color: gray;
+}
