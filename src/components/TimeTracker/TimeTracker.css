@@ -1,37 +1,82 @@
-.tracker-card{
-    background:white;
-    border-radius:22px;
-    padding:22px 24px;
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.time-tracker {
+  width: 100%;
+  height: 152px;
 
-    width:300px;
+  background: #ffffff;
+  border-radius: 34px;
 
-    box-shadow:0 8px 25px rgba(0,0,0,.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 26px;
+
+  box-shadow: 0 16px 31px rgba(0, 0, 0, 0.01);
+
+  font-family: "Poppins", sans-serif;
 }
 
-.tracker-text h3{
-    font-size:18px;
-    font-weight:600;
+.tracker-info {
+  display: flex;
+  align-items: center;
 }
 
-.play-btn{
-    width:52px;
-    height:52px;
+.tracker-info p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111111;
+}
 
-    border:none;
+.play-btn {
+  width: 62px;
+  height: 62px;
 
-    background:#ffb400;
+  border: none;
+  outline: none;
 
-    border-radius:15px;
+  background: #FDB515;
+  border-radius: 20px;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    cursor:pointer;
+  cursor: pointer;
+  transition: all .25s ease;
+}
 
-    font-size:22px;
+.play-btn:hover {
+  transform: scale(1.04);
+}
+
+.play-btn svg {
+  font-size: 30px;
+  color: #111111;
+}
+
+@media (max-width:1200px) {
+  .time-tracker {
+    width: 100%;
+    height: 160px;
+  }
+}
+
+@media (max-width:768px) {
+  .time-tracker {
+    width: 100%;
+    height: 150px;
+    padding: 0 22px;
+  }
+
+  .play-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .play-btn svg {
+    font-size: 28px;
+  }
 }

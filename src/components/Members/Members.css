@@ -1,61 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
 .members-card {
+  width: 100%;
   background: #fff;
-  border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  border-radius: 28px;
+  min-height: 310px;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
 .members-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .members-header h3 {
-  font-size: 20px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
 }
 
-.table-header {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  color: #999;
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
-.member-row {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  align-items: center;
-  padding: 14px 0;
-  border-top: 1px solid #f0f0f0;
-}
-
-.member-info {
+.more-options-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  color: #111;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
-.avatar {
-  width: 42px;
-  height: 42px;
+.members-table-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 16px;
+}
+
+.label-info {
+  font-size: 15px;
+  font-weight: 500;
+  color: #9a9a9a;
+}
+
+.label-metrics {
+  display: flex;
+  gap: 54px;
+}
+
+.label-metrics span {
+  width: 90px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #9a9a9a;
+}
+
+.members-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.member-row-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 16px;
+  border: 1px solid #efefef;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.member-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-container {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: #ffb400;
+  object-fit: cover;
+}
+
+.online-indicator {
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #19c37d;
+  border: 2px solid #fff;
+}
+
+.member-meta-text h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
   color: #111;
-  font-weight: bold;
+  line-height: 1.2;
+}
+
+.member-meta-text h5 {
+  margin: 2px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+.member-meta-text p {
+  margin: 0;
+  font-size: 13px;
+  color: #9a9a9a;
+  font-weight: 400;
+}
+
+.member-time-metrics {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.time-badge {
+  width: 82px;
+  height: 36px;
+  background: #fef5e7;
+  border-radius: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #222;
+  font-family: monospace;
 }
 
-.member-info h4 {
-  font-size: 14px;
-  margin-bottom: 3px;
+.color-amber {
+  background: #fef5e7;
 }
 
-.member-info p {
-  font-size: 12px;
-  color: #888;
+.color-orange {
+  background: #fef5e7;
+}
+
+@media (max-width: 768px) {
+
+  .member-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .member-time-metrics {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .members-table-labels {
+    display: none;
+  }
 }

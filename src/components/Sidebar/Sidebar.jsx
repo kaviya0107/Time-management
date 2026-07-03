@@ -1,75 +1,89 @@
 import "./Sidebar.css";
-import {
-  MdDashboard,
-  MdOutlineAnalytics,
-  MdOutlineAccessTime,
-  MdOutlineAssignment,
-  MdOutlineDescription,
-  MdOutlineSettings,
-} from "react-icons/md";
+
+import dashboardIcon from "../../assets/dashboard.png";
+import analyticIcon from "../../assets/analytic.png";
+import timesheetIcon from "../../assets/Time-schedule.png";
+import todoIcon from "../../assets/todo.png";
+import reportIcon from "../../assets/report.png";
+import settingIcon from "../../assets/setting.png";
 
 const menuItems = [
   {
-    id: 1,
-    title: "Dashboard",
-    icon: <MdDashboard />,
+    icon: dashboardIcon,
+    label: "Dashboard",
     active: true,
   },
   {
-    id: 2,
-    title: "Analytics",
-    icon: <MdOutlineAnalytics />,
+    icon: analyticIcon,
+    label: "Analytic",
   },
   {
-    id: 3,
-    title: "Timesheets",
-    icon: <MdOutlineAccessTime />,
+    icon: timesheetIcon,
+    label: "Timesheets",
   },
   {
-    id: 4,
-    title: "Todo",
-    icon: <MdOutlineAssignment />,
+    icon: todoIcon,
+    label: "Todo",
   },
   {
-    id: 5,
-    title: "Report",
-    icon: <MdOutlineDescription />,
+    icon: reportIcon,
+    label: "Report",
   },
   {
-    id: 6,
-    title: "Settings",
-    icon: <MdOutlineSettings />,
+    icon: settingIcon,
+    label: "Settings",
   },
 ];
 
 function Sidebar() {
   return (
     <aside className="sidebar">
+      <div className="sidebar-top-section">
+        <div className="logo">
+          TASK<span className="logo-accent">Y.</span>
+        </div>
 
-      <div className="logo">
-        TASK<span>Y.</span>
+        <nav className="menu">
+          {menuItems.map((item) => (
+            <div
+              key={item.label}
+              className={`menu-item ${item.active ? "active" : ""}`}
+            >
+              <img
+                src={item.icon}
+                alt={item.label}
+                className="menu-icon"
+              />
+
+              <span className="menu-text">{item.label}</span>
+            </div>
+          ))}
+        </nav>
       </div>
 
-      <nav className="menu">
-        {menuItems.map((item) => (
-          <div
-            key={item.id}
-            className={`menu-item ${item.active ? "active" : ""}`}
-          >
-            <span className="menu-icon">{item.icon}</span>
-            <span>{item.title}</span>
+      <div className="workspace-card">
+        <div className="workspace-left">
+          <div className="workspace-text">
+            <span className="workspace-label">Workspace</span>
+            <h4 className="workspace-name">Matrix Domain</h4>
           </div>
-        ))}
-      </nav>
+        </div>
 
-      <div className="profile-card">
-        <div className="avatar"></div>
-
-        <div className="profile-info">
-          <h4>Matrix Domain</h4>
+        <div className="workspace-arrow-box">
+          <svg
+            className="workspace-arrow"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
         </div>
       </div>
-
     </aside>
   );
 }

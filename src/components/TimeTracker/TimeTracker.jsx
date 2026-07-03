@@ -1,15 +1,15 @@
 import "./TimeTracker.css";
-import { FiPlay } from "react-icons/fi";
+import { MdPlayArrow } from "react-icons/md";
 
 function TimeTracker() {
   return (
-    <div className="tracker-card">
-      <div className="tracker-text">
-        <h3>Start Time Tracker</h3>
+    <div className="time-tracker">
+      <div className="tracker-info">
+        <p>Start time tracker</p>
       </div>
 
       <button className="play-btn">
-        <FiPlay />
+        <MdPlayArrow />
       </button>
     </div>
   );

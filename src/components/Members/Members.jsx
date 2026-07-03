@@ -1,22 +1,25 @@
 import "./Members.css";
-import { FiMoreVertical } from "react-icons/fi";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import avatar from "../../assets/avatar.png";
 
-const members = [
+const membersData = [
   {
     id: 1,
-    name: "John Dekker",
-    role: "Food Dashboard Design",
-    today: "00:40:00",
-    week: "08:42:00",
-    avatar: "J",
+    name: "John Ekeler",
+    project: "Food Dashboard Design",
+    task: "Creating UI and Research",
+    todayTime: "00:40:00",
+    weekTime: "08:40:00",
+    avatar,
   },
   {
     id: 2,
-    name: "Rubik Sons",
-    role: "Project Manager",
-    today: "00:40:00",
-    week: "06:42:00",
-    avatar: "R",
+    name: "Rubik Sans",
+    project: "Project Name",
+    task: "Creating UI and Research",
+    todayTime: "00:40:00",
+    weekTime: "08:40:00",
+    avatar,
   },
 ];
 
@@ -25,32 +28,52 @@ function Members() {
     <div className="members-card">
       <div className="members-header">
         <h3>Members</h3>
-        <FiMoreVertical />
+
+        <button className="more-options-btn">
+          <BsThreeDotsVertical />
+        </button>
       </div>
 
-      <div className="table-header">
-        <span>Member Info</span>
-        <span>Today</span>
-        <span>This Week</span>
-      </div>
+      <div className="members-table-labels">
+        <span className="label-info">Member Info</span>
 
-      {members.map((member) => (
-        <div className="member-row" key={member.id}>
-          <div className="member-info">
-            <div className="avatar">
-              {member.avatar}
+        <div className="label-metrics">
+          <span>Today</span>
+          <span>This Week</span>
+        </div>
+      </div>
+      <div className="members-list-wrapper">
+        {membersData.map((member) => (
+          <div className="member-row-card" key={member.id}>
+            {/* Left Side */}
+            <div className="member-profile-section">
+              <div className="avatar-container">
+                <img
+                  src={member.avatar}
+                  alt={member.name}
+                  className="user-avatar"
+                />
+                <span className="online-indicator"></span>
+              </div>
+
+              <div className="member-meta-text">
+                <h4>{member.name}</h4>
+                <h5>{member.project}</h5>
+                <p>{member.task}</p>
+              </div>
             </div>
+            <div className="member-time-metrics">
+              <div className="time-badge color-amber">
+                {member.todayTime}
+              </div>
 
-            <div>
-              <h4>{member.name}</h4>
-              <p>{member.role}</p>
+              <div className="time-badge color-orange">
+                {member.weekTime}
+              </div>
             </div>
           </div>
-
-          <span>{member.today}</span>
-          <span>{member.week}</span>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

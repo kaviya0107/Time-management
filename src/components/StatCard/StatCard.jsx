@@ -1,19 +1,19 @@
 import "./StatCard.css";
-import { FiMoreVertical } from "react-icons/fi";
+import { BsThreeDots } from "react-icons/bs";
 
 function StatCard({ title, value, icon }) {
   return (
     <div className="stat-card">
-      <div className="card-top">
-        <h4>{title}</h4>
+      <div className="stat-top">
+        <h3>{title}</h3>
 
-        <FiMoreVertical />
+        <div className="more-btn">
+          <BsThreeDots />
+        </div>
       </div>
 
-      <div className="card-bottom">
-        <div>
-          <h2>{value}</h2>
-        </div>
+      <div className="stat-body">
+        <h1>{value}</h1>
 
         <div className="icon-box">
           {icon}

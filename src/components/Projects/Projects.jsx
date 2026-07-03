@@ -1,60 +1,73 @@
 import "./Projects.css";
-import { FiMoreVertical } from "react-icons/fi";
+import { BsThreeDots } from "react-icons/bs";
+import { MdFolderOpen } from "react-icons/md";
 
 const projects = [
   {
     id: 1,
-    name: "Project One",
-    time: "02:40:00",
-    progress: 90,
+    name: "Project one",
+    time: "00:40:00",
+    progress: 80,
   },
   {
     id: 2,
     name: "Project Two",
-    time: "00:50:00",
-    progress: 45,
+    time: "00:10:00",
+    progress: 40,
   },
   {
     id: 3,
     name: "Project Three",
-    time: "02:20:00",
-    progress: 70,
+    time: "00:20:00",
+    progress: 65,
   },
   {
     id: 4,
     name: "Project Four",
-    time: "03:30:00",
-    progress: 85,
+    time: "00:30:00",
+    progress: 50,
   },
 ];
 
 function Projects() {
   return (
-    <div className="projects-card">
+    <div className="projects">
       <div className="projects-header">
         <h3>Projects</h3>
-        <FiMoreVertical />
+        <button className="projects-more-btn">
+          <BsThreeDots />
+        </button>
       </div>
 
-      <div className="project-list">
+      <div className="projects-list">
         {projects.map((project) => (
           <div className="project-item" key={project.id}>
-            <div className="project-top">
-              <span>{project.name}</span>
-              <span className="time">{project.time}</span>
+            <div className="project-left">
+              <div className="folder-icon">
+                <MdFolderOpen />
+              </div>
+              <span className="project-name">{project.name}</span>
             </div>
 
-            <div className="progress-bar">
-              <div
-                className="progress-fill"
-                style={{ width: `${project.progress}%` }}
-              ></div>
+            <div className="project-time-box">
+              {project.time}
+            </div>
+
+            <div className="project-progress-container">
+              <div className="progress-bar">
+                <div
+                  className="progress-fill"
+                  style={{ width: `${project.progress}%` }}
+                ></div>
+              </div>
             </div>
           </div>
         ))}
       </div>
 
-      <button className="view-btn">View All</button>
+      <div className="projects-footer">
+        <button className="view-all-btn">View All</button>
+      </div>
     </div>
   );
 }

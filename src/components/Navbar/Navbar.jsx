@@ -1,58 +1,40 @@
 import "./Navbar.css";
 
-import {
-  FiMenu,
-  FiSearch,
-  FiBell
-} from "react-icons/fi";
+import { HiOutlineMenuAlt2 } from "react-icons/hi";
+import { FiSearch, FiBell } from "react-icons/fi";
+import avatar from "../../assets/avatar.png";
 
 function Navbar() {
   return (
     <header className="navbar">
 
-      <div className="nav-left">
-
+      <div className="navbar-left">
         <button className="menu-btn">
-          <FiMenu />
+          <HiOutlineMenuAlt2 />
         </button>
 
-        <h2>Dashboard</h2>
-
+        <h2 className="navbar-title">Dashboard</h2>
       </div>
-
-      <div className="nav-right">
-
+      <div className="navbar-right">
         <div className="search-box">
-
           <input
             type="text"
-            placeholder="Search Project..."
+            placeholder="Search Project ..."
           />
-
-          <FiSearch className="search-icon"/>
-
+          <FiSearch className="search-icon" />
         </div>
 
-        <button className="icon-btn">
-          <FiBell />
-          <span className="badge">2</span>
-        </button>
-
-        <div className="profile">
-
-          <div className="profile-text">
-            <h4>Manjay Gupta</h4>
-            <p>UI/UX Designer</p>
-          </div>
-
-          <div className="profile-img">
-            
-          </div>
-
+        <div className="notification">
+          <FiBell className="bell-icon" />
+          <span className="badge">12</span>
         </div>
 
+        <img
+          src={avatar}
+          alt="Avatar"
+          className="profile-avatar"
+        />
       </div>
-
     </header>
   );
 }

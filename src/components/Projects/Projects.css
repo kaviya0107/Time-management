@@ -1,64 +1,110 @@
-.projects-card {
-  background: white;
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+.projects {
+  width: 100%;
+  background: #ffffff;
   border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  padding: 18px;
+  border: 1px solid #f1f1f1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins", sans-serif;
 }
 
 .projects-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .projects-header h3 {
   font-size: 18px;
+  font-weight: 700;
+  color: #111;
 }
 
-.project-list {
+.projects-more-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.projects-more-btn svg {
+  font-size: 18px;
+  color: #888;
+}
+
+.projects-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .project-item {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
 }
 
-.project-top {
+.project-left {
   display: flex;
-  justify-content: space-between;
-  font-size: 14px;
+  align-items: center;
+  gap: 10px;
+  width: 38%;
 }
 
-.time {
-  color: gray;
-  font-size: 12px;
+.folder-icon {
+  color: #FDB515;
+  font-size: 18px;
+}
+
+.project-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #222;
+}
+
+.project-time-box {
+  min-width: 72px;
+  text-align: center;
+  padding: 4px 8px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.project-progress-container {
+  flex: 1;
 }
 
 .progress-bar {
   width: 100%;
-  height: 7px;
-  background: #f2f2f2;
-  border-radius: 20px;
+  height: 5px;
+  background: #ececec;
+  border-radius: 999px;
 }
 
 .progress-fill {
   height: 100%;
-  background: #ffb400;
-  border-radius: 20px;
+  background: #FDB515;
+  border-radius: inherit;
 }
 
-.view-btn {
-  margin-top: 25px;
-  float: right;
+.projects-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.view-all-btn {
+  background: #111;
+  color: #fff;
   border: none;
-  background: black;
-  color: white;
-  padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 11px;
   cursor: pointer;
 }

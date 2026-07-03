@@ -6,13 +6,13 @@ import RecentActivity from "../components/RecentActivity/RecentActivity";
 import Projects from "../components/Projects/Projects";
 import Members from "../components/Members/Members";
 import Todo from "../components/Todo/Todo";
-
+import weeklyArrow from "../assets/weekly-arrow.svg";
 import "./Dashboard.css";
 
 import {
   FiClock,
   FiFolder,
-  FiTrendingUp,
+  FiArrowUpRight,
 } from "react-icons/fi";
 
 function Dashboard() {
@@ -22,20 +22,21 @@ function Dashboard() {
 
       <main className="main-content">
         <Navbar />
-        <div className="top-section">
+
+        <section className="top-section">
           <div className="heading">
             <h1>Today</h1>
             <p>Mon 22, 2021 | 10:00 AM</p>
           </div>
 
           <TimeTracker />
-        </div>
+        </section>
 
-        <div className="stats-grid">
+        <section className="stats-grid">
           <StatCard
             title="Weekly Activity"
             value="0%"
-            icon={<FiTrendingUp />}
+            icon={<img src={weeklyArrow} alt="Weekly Activity" />}
           />
 
           <StatCard
@@ -49,16 +50,15 @@ function Dashboard() {
             value="02"
             icon={<FiFolder />}
           />
-        </div>
-        <div className="middle-grid">
+        </section>
+        <section className="middle-grid">
           <RecentActivity />
           <Projects />
-        </div>
-
-        <div className="bottom-grid">
-  <Members />
-  <Todo />
-</div>
+        </section>
+        <section className="bottom-grid">
+          <Members />
+          <Todo />
+        </section>
       </main>
     </div>
   );

@@ -1,49 +1,69 @@
 import "./RecentActivity.css";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import activity1 from "../../assets/activity1.png";
+import activity2 from "../../assets/activity2.png";
+import activity3 from "../../assets/activity3.png";
+import activity4 from "../../assets/activity4.png";
+import activity5 from "../../assets/activity5.png";
 
-import img1 from "../../assets/activity1.png";
-import img2 from "../../assets/activity2.png";
-import img3 from "../../assets/activity3.png";
-import img4 from "../../assets/activity4.png";
-import img5 from "../../assets/activity5.png";
-import img6 from "../../assets/activity6.png";
-
-import { FiMoreVertical } from "react-icons/fi";
-
-const images = [
-  img1,
-  img2,
-  img3,
-  img4,
-  img5,
-  img6,
-];
+import userAvatar from "../../assets/avatar.png";
 
 function RecentActivity() {
+  const activityScreenshots = [
+    activity1,
+    activity2,
+    activity3,
+    activity4,
+    activity5,
+  ];
+
   return (
-    <div className="recent-card">
-
-      <div className="recent-header">
-
+    <div className="recent-activity-card">
+      {/* Header */}
+      <div className="activity-header">
         <h3>Recent Activity</h3>
 
-        <FiMoreVertical />
-
+        <button className="more-btn">
+          <BsThreeDotsVertical />
+        </button>
       </div>
 
-      <div className="view-all">
-        View All
+  
+      <div className="activity-user-row">
+        <div className="activity-user-profile">
+          <div className="avatar-wrapper">
+            <img
+              src={userAvatar}
+              alt="Rubik Sans"
+              className="activity-avatar"
+            />
+            <span className="status-dot"></span>
+          </div>
+
+          <div className="activity-user-details">
+            <h4>Rubik Sans</h4>
+          </div>
+        </div>
+
+        <button className="view-all-btn">View All</button>
       </div>
 
-      <div className="activity-grid">
-        {images.map((image, index) => (
-          <img
+      <div className="activity-screenshot-grid">
+        {activityScreenshots.map((imgSrc, index) => (
+          <div
             key={index}
-            src={image}
-            alt="activity"
-          />
+            className={`screenshot-wrapper ${
+              index >= 3 ? "bottom-image" : ""
+            }`}
+          >
+            <img
+              src={imgSrc}
+              alt={`Activity ${index + 1}`}
+              className="activity-image"
+            />
+          </div>
         ))}
       </div>
-
     </div>
   );
 }
